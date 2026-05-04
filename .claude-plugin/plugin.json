@@ -1,0 +1,17 @@
+{
+  "name": "agent-harness",
+  "description": "Plan → build → verify orchestrator harness for Claude Code. Forces a planner/builder/evaluator subagent loop on every code change with hook-enforced contracts.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Tom Jacques"
+  },
+  "license": "MIT",
+  "keywords": [
+    "orchestration",
+    "tdd",
+    "subagents",
+    "hooks",
+    "evaluator",
+    "verification"
+  ]
+}

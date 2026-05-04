@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bash .claude/agent-harness/scripts/harness/status.sh)",
+      "Bash(bash .claude/agent-harness/scripts/harness/enable.sh)",
+      "Bash(bash .claude/agent-harness/scripts/harness/disable.sh)",
+      "Bash(bash .claude/agent-harness/scripts/harness/check_clean_tree.sh)",
+      "Bash(bash .claude/agent-harness/scripts/harness/branch_create.sh:*)",
+      "Bash(bash .claude/agent-harness/scripts/harness/branch_rename.sh:*)",
+      "Bash(bash .claude/agent-harness/scripts/harness/get_result.sh:*)",
+      "Bash(bash .claude/agent-harness/scripts/harness/extend.sh:*)",
+      "Bash(bash .claude/agent-harness/scripts/harness/replan.sh)",
+      "Bash(bash .claude/agent-harness/scripts/harness/abort.sh)",
+      "Bash(bash .claude/agent-harness/scripts/harness/get_session_id.sh)",
+      "Bash(bash .claude/agent-harness/scripts/harness/state_dir.sh)",
+      "Bash(bash .claude/agent-harness/scripts/harness/get_diff.sh)",
+      "Bash(bash .claude/agent-harness/scripts/harness/list_checks.sh)",
+      "Bash(bash .claude/agent-harness/scripts/harness/get_planner_context.sh)",
+      "Bash(bash .claude/agent-harness/scripts/harness/get_builder_context.sh)",
+      "Bash(bash .claude/agent-harness/scripts/harness/get_evaluator_context.sh)",
+      "Bash(bash .claude/agent-harness/scripts/harness/check_question.sh)",
+      "Bash(bash .claude/agent-harness/scripts/harness/write_answer.sh:*)",
+      "Bash(bash .claude/agent-harness/scripts/harness/write_question.sh:*)",
+      "Bash(bash .claude/agent-harness/scripts/harness/clear_qa.sh)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)"
+    ]
+  },
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  }
+}

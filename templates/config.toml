@@ -1,0 +1,44 @@
+# agent-harness — per-project config.
+# Edit values to match your project. See defaults inline.
+
+[orchestrator]
+# Default iteration cap for the planner→builder→evaluator loop. Reaching it
+# triggers the cap-reached AskUserQuestion (extend / re-plan / abort).
+max_iterations_default = 20
+
+[paths]
+# Where the planner writes plan and spec files. Both paths are relative to
+# the project root.
+plans_dir = "docs/plans"
+specs_dir = "docs/superpowers/specs"
+
+[tracking]
+# Globs of files whose Edit/Write tool calls count as a "code change" for
+# the Stop-hook gate. The Stop hook blocks exit when any tracked path has
+# been modified and the verdict is not yet `pass`.
+#
+# Examples:
+#   Python:      ["src/**", "tests/**", "pyproject.toml"]
+#   Node/TS:     ["src/**", "test/**", "package.json", "tsconfig.json"]
+#   Go:          ["**/*.go", "go.mod", "go.sum"]
+#   Rust:        ["src/**", "tests/**", "Cargo.toml"]
+code_paths = ["src/**", "tests/**"]
+
+[planner]
+# Skill names layered into the planner subagent's working method.
+# (Used as documentation hints — the planner already incorporates these
+# patterns by default.)
+skills = ["superpowers:brainstorming", "superpowers:writing-plans", "grill-me"]
+
+[builder]
+# Commands the builder must run cleanly before declaring done. Each entry
+# is invoked as a single Bash call; chain via `&&` if you need multiple
+# steps in one entry.
+#
+# Examples:
+#   Python+uv:   ["uv run pytest", "uv run ruff check"]
+#   Python:      ["pytest", "ruff check"]
+#   Node:        ["npm test", "npm run lint"]
+#   Go:          ["go test ./...", "go vet ./..."]
+#   Rust:        ["cargo test", "cargo clippy -- -D warnings"]
+required_commands = ["pytest"]
